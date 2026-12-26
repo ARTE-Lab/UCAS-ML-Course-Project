@@ -31,7 +31,11 @@ spatial-qa-export \
 
 可重复传入 `--canonical` 合并多个规范集合。将所选 QA ID 保存为 JSON 字符串数组，通过 `--ids ids.json` 传入。每条 QA 单独生成一对 user/assistant 消息，user 消息带一个 `<video>`，`videos` 路径相对于导出目录。导出清单记录源集合散列、ID、任务分布和视频散列。
 
-将导出目录同时设为 LLaMA-Factory 的 `dataset_dir` 和 `media_dir`，并将 `dataset` 设为导出时传入的 `--dataset-name`。课程仓库的 [gemini_demo 预检](https://github.com/mingrui-wu/UCAS-ML-Course-Project/blob/main/gemini_demo/scripts/preflight.py) 可直接检查该目录。
+正式训练请选出 1,000 条问答并按题号导出。示例使用 `--dataset-name spatial_qa`，训练脚本也支持 `course_train`。[训练脚本](../../train/train.sh)会从导出目录读取 `dataset_info.json`，自动设置数据和视频目录。完整操作见[项目一操作指南](../../readme.md#附录-项目一操作指南)。
+
+如果自己准备训练文件，请参考[导出代码](../src/spatial_pipeline/qa/llamafactory.py)中的 `write_sharegpt`。`train.json` 中的每条记录应包含一条用户提问和一条助手回答。提问包含一个 `<video>` 标记和非空题干，`videos` 中填写一个相对路径。每段视频至少 4 秒且至少有 8 帧。
+
+下面的命令可以用[预检脚本](../../gemini_demo/scripts/preflight.py)检查上文的 Venice 示例。预检只检查数据格式和视频路径，正式训练还会检查样本数等条件。
 
 ```bash
 python ../gemini_demo/scripts/preflight.py --data data/qa/venice-sharegpt --dataset spatial_qa

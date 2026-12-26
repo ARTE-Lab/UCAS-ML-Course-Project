@@ -1,6 +1,6 @@
 # Gemini 智算平台 Video-QA Demo 操作指南
 
-本指南介绍如何使用学校 Gemini 智算平台，运行基于 Qwen2.5-VL-3B 的 Video-QA 模型微调 Demo。
+本教程用 27 条问答演示如何在 Gemini 上微调 Qwen2.5-VL-3B。正式作业请按[项目一操作指南](../readme.md#附录-项目一操作指南)使用 1,000 条问答和统一的 BF16 LoRA 训练配置。
 
 课程已经准备好所需的 Docker 镜像、预训练模型和示例数据。同学们只需要创建自己的项目、启动开发环境，并执行提供的训练命令，即可完成一次 QLoRA 微调实验。
 
@@ -19,7 +19,7 @@
 
 ## 1. 获取 Demo 代码
 
-1. 打开课程 GitHub 仓库，点击 **Code → Download ZIP**，下载并解压仓库。
+1. 打开[课程 GitHub 仓库](https://github.com/ARTE-Lab/UCAS-ML-Course-Project)，点击 **Code → Download ZIP**，下载并解压仓库。
 2. 找到其中的 `gemini_demo/` 文件夹，将整个文件夹重新压缩为 `gemini_demo.zip`。
 3. 保留 ZIP 文件，后续创建 Gemini 项目时上传。
 
@@ -181,4 +181,4 @@ trainer_state.json
 
 完成后，请返回 Gemini 平台的 **开发** 页面，主动停止开发环境，避免继续占用 GPU 算力资源。
 
-本 Demo 主要用于熟悉学校智算平台的使用方式，以及体验大语言模型微调的基本流程。后续课程项目将涉及训练数据构建、模型微调和性能评估，具体要求请参考课程 Tutorial 及其他模块说明。
+熟悉平台后，回到[课程作业说明](../readme.md)，按项目一的要求准备训练数据、微调模型并评测。

@@ -9,7 +9,7 @@
 ### 1.1 获取项目代码
 
 ```bash
-git clone https://github.com/mingrui-wu/UCAS-ML-Course-Project.git
+git clone https://github.com/ARTE-Lab/UCAS-ML-Course-Project.git
 cd UCAS-ML-Course-Project/spatial_pipeline
 ```
 
@@ -112,7 +112,7 @@ python scripts/prepare_models.py --models sam31 --sam31-source modelscope
 
 ## 3. 下载示例视频
 
-首次使用建议先运行 Venice 示例：
+使用课程视频包的同学可以按[项目一操作指南](../readme.md#附录-项目一操作指南)第 3 步准备 `data/input/`，然后跳到本页第 4 节。也可以单独下载 Venice 示例视频。
 
 ```bash
 python scripts/download_example_data.py
@@ -222,7 +222,7 @@ python ../gemini_demo/scripts/preflight.py \
     --data data/course-output/dataset --dataset spatial_qa
 ```
 
-如果生成非空数据集、运行状态正常且通过预检，则首次 Pipeline 运行完成。生成的 `dataset/` 可以用于后续模型微调实验。
+如果生成非空数据集、运行状态正常且通过预检，则首次 Pipeline 运行完成。`dataset/` 中的问答可以用于筛选。正式训练集的导出方法见第 8 节。
 
 请注意，自动生成的问答属于模型辅助标注结果。同学们应根据自己的实验目标对数据进行检查、筛选或进一步处理。
 
@@ -235,18 +235,10 @@ python view_results.py --metadata "$metadata"
 
 打开终端显示的地址，在只读页面查看实例、掩码和几何帧。每条候选的几何证据保存在规范数据的 `metadata` 字段。准备训练集前抽查对象指称和答案。T3 可能在遮挡或视角变化时把静止物体的可见表面质心偏移当成运动。
 
-## 8. 用于 LLaMA-Factory
+## 8. 准备正式训练集
 
-在 LLaMA-Factory 的训练 YAML 中使用导出的数据目录。在 `spatial_pipeline/` 目录启动训练时，默认输出可以这样填写。
+默认配置下每类最多生成 100 道候选题。请按[项目一操作指南](../readme.md#附录-项目一操作指南)第 4、5 步增加候选题，选出 1,000 道，用 `spatial-qa-export` 导出问答和对应的视频。
 
-```yaml
-dataset: spatial_qa
-dataset_dir: data/course-output/dataset
-media_dir: data/course-output/dataset
-video_fps: 2.0
-video_maxlen: 60
-```
-
-每条记录包含一个用户问题、一个助手答案和一个原始 RGB 视频的相对路径。时间相关的题目需要在相关时刻附近采到帧。按显存、视频长度和题目时间调整帧率、帧数上限和视频分辨率。课程旧冒烟配置的两帧上限只用于检查训练链路。 [课程预检](https://github.com/mingrui-wu/UCAS-ML-Course-Project/blob/main/gemini_demo/scripts/preflight.py)
+将导出的训练集上传到 Gemini 后，按指南第 6 至 9 步进行训练和评测。[训练脚本](../train/train.sh)会设置数据和视频目录，并加载[统一配置](../train/train.yaml)。每段视频均匀采样 8 帧，每帧最多 263,424 像素。请保持训练配置不变。
 
 如已有感知产物，可用单片段入口、独立 QA 命令或按 ID 导出。 [高级用法](docs/spatial-qa.md) · [发布文件清单](docs/release-files.txt) · [第三方许可与致谢](THIRD_PARTY_NOTICES.md)
